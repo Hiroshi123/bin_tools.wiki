@@ -1,4 +1,4 @@
-LD specification
+LDD specification
 
 ## Relocation for coff object format file
 
@@ -21,6 +21,21 @@ They mean you need to prepare a buffer area where the call will be jumped and co
 The section which contains the buffer code area is called .plt section and it is stubbed just before .idata section where IAT resides. 
 Specifically, .plt section contains list of absolute jump instruction ; (0xff 0x25 subsequent 4bytes).
 Each instruction which aims to call export function on external dll passes through it.
+
+## Approach to incremental linking
+
+LDD will provide functionality of incremental linking. 
+
+Incremental linking is one way of computation where you links some object files without waiting all of arrivals of object files which are supposed to be linked.
+The downside of this is if you link two entities which are on different sections, then you are not allowed to insert any additional sections or increase the size of the section unless it lets its virtual address size be.
+In other words, the only entities which can be linked together on the stage is the ones on a same section. These exclude reference to symbols of dynamic load library, static data reference such as lea on .text section.
+This restriction lets linking slower. To allow links between two sections, you need to make sure following 2.
+
+1. The one which is referred comes first(The virtual address needs to be smaller than the one which refers this).  
+2. The referred section is not going to be added anymore on every subsequent linking processes. 
+3. There is no section between the referred and the one which refer.
+
+For instance, you have a data section which are supposed to be referred from a lot of function on .text section.
 
 ## optional header
 

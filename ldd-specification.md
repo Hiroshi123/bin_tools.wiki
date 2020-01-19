@@ -50,3 +50,27 @@ For instance, you have a data section which are supposed to be referred from a l
 ### Base Relocation Directory
 
 .pdata
+
+
+## object file generation
+
+Intermediate object file can be generated to realize Incremental linking merging two or more object files.
+
+This process does not involve any virtual address assignment to each section.
+Nevertheless, a type of relocation can be done, which is the relocation within a same section.
+On relocation, relocation block will be checked whether the type of the relocation is RELATIVE which does not require
+virtual address, and import and export address resides on a section which has same section name.
+
+Other object files will be either merged(if the section name is identical with any ever-recorded section) or added individually.
+
+Specifically, following values are updated.
+* size of raw data :: if it is merged.
+* pointer to raw data :: if new section is inserted, then the rest of section needs to be slided backward.
+* pointer to relocation table :: same with pointer to raw data
+* number of relocations :: if there is a resolved entry, then pull it out.
+
+Pointer to raw data was the update element before relocation when generating .exe or .dll( with virtual address).
+
+But, as this process is omitted when generating .obj, it needs to be done on the last stage after relocation.
+
+You do not know how many entry on a relocation table is disappeared unless you begin it.

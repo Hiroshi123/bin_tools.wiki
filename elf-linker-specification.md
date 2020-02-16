@@ -40,10 +40,15 @@ To put it simple, the one that elf does gets loading process faster, but it requ
 |---|---|---|
 |static linking|gathered on .rela.text section|each section may contain relocation information|
 
-|elf|coff|
-|---|---|
-|offset||
-|info||
-|type||
-|Sym.Value||
-|Sym. Name + AddEnd||
+Static linking
+
+|elf|coff|role|
+|---|---|---|
+|r_offset|VirtualAddress|Offset from section head|
+|r_info|SymbolTableIndex|Relocation needs a name to be resolved. This symbol table entry provides this|
+|r_info|Type||
+|r_addend||
+
+
+ObjectChain -> SectionChain
+

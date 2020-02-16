@@ -1,4 +1,7 @@
-Comparison and Difference between SectionHeader(ELF) and ImageSectionHeader(PE).
+
+## Section Comparison
+
+Comparison and Difference between SectionHeader(ELF) and ImageSectionHeader(PE).  
 The biggest and most notable one is the PE shdr is mandate to be loaded, otherwise shdr on elf is not necessarily.
 This is because program header on elf which is loaded by dynamic loader on elf points directly data or code on section, while, ImageOptionalHeader on PE will point to offset of section header.
 To put it simple, the one that elf does gets loading process faster, but it requires to add some information on program header as the field of section header does not effect on dynamic loading process.
@@ -19,3 +22,28 @@ To put it simple, the one that elf does gets loading process faster, but it requ
 |sh_addralign|p_align|Characteristics|
 |sh_entsize||
 
+## Loader Specification
+
+## Symbol table specification
+|elf|coff|
+|---|---|
+|st_name||
+|st_info||
+|st_other||
+|st_shndx||
+|st_value||
+|st_size||
+
+## relocation comparison
+
+||elf|coff|
+|---|---|---|
+|static linking|gathered on .rela.text section|each section may contain relocation information|
+
+|elf|coff|
+|---|---|
+|offset||
+|info||
+|type||
+|Sym.Value||
+|Sym. Name + AddEnd||

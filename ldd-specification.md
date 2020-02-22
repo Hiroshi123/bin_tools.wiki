@@ -9,8 +9,8 @@ LDD specification
 |internal resolution|SymbolTable entry(StorageClass == 3)|SymbolTable entry(sym_type == SECTION)|
 |external resolution|SymbolTable entry(StorageClass == 2)|SymbolTable entry(sym_type == UNDEF)|
 |dynamic resolution|||
-|Computation Cost(Internal)|||
-|Computation Cost(External)|||
+|Computation Cost(Internal)|iterate every entry on symbol table.|iterate every entry on symbol table.|
+|Computation Cost(External)|1. Compute a value of Hash function.<br> 2. Get entry of symbol table.<br> 3. Compute its virtual address||
 |Computation Cost(Dynamic)|||
 
 Address resolver will be worked on following 3 stage.

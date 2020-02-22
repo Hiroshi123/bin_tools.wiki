@@ -2,6 +2,17 @@ LDD specification
 
 ## Relocation for coff object format file
 
+||coff|elf|
+|---|---|---|
+|Original input|Each SectionHeader may contain relocation table along with raw data|Relocation table is gathered on 1 section per a corresponding resolved section.|
+|iteration for relocation table|Iterate section with annotated virtual address.|Iterate only a or multi relocation section(s).|
+|internal resolution|SymbolTable entry(StorageClass == 3)|SymbolTable entry(sym_type == SECTION)|
+|external resolution|SymbolTable entry(StorageClass == 2)|SymbolTable entry(sym_type == UNDEF)|
+|dynamic resolution|||
+|Computation Cost(Internal)|||
+|Computation Cost(External)|||
+|Computation Cost(Dynamic)|||
+
 Address resolver will be worked on following 3 stage.
 1. Resolved by symbols on a same file.
    If the symbol table entry for the relocation entry has type(StorageClass == 3), then it means the symbols will be resolved by another symbol on the same object file.

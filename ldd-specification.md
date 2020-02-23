@@ -1,6 +1,24 @@
 LDD specification
 
-## Relocation for coff object format file
+## heap allocation list
+|name of object|role|
+|---|---|
+|Section Container|Manage output section which may pack multiple input sections|
+|Section Chain|Manage each single input section which is referred from one Section Container or other Section chain.|
+|Object Chain|used for external object resolution |
+|Symbol Chain|used for relocation over multiple object files with hash table.|
+|Hash Table|Manage hash of symbols. Each values on each array contains symbol chain.|
+
+
+## Computation cost analysis
+|operation|shared object|coff|elf|
+|---|---|---|---|
+|input file allocation||||
+|iteration of section header(section chain allocation)|||
+|object chain allocation|||
+|iteration of symbol table(symbol chain allocation)|||
+
+## Difference between coff and reloc relocation
 
 ||coff|elf|
 |---|---|---|
@@ -12,6 +30,8 @@ LDD specification
 |Computation Cost(Internal)|iterate every entry on symbol table.|iterate every entry on symbol table.|
 |Computation Cost(External)|1. Compute a value of Hash function.<br> 2. Get entry of symbol table.<br> 3. Compute its virtual address||
 |Computation Cost(Dynamic)|||
+
+## Relocation for coff object format file
 
 Address resolver will be worked on following 3 stage.
 1. Resolved by symbols on a same file.

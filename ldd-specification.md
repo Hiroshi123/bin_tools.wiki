@@ -17,6 +17,10 @@ LDD specification
 |iteration of section header(section chain allocation)|||
 |object chain allocation|||
 |iteration of symbol table(symbol chain allocation)|||
+|internal relocation|||
+|external relocation|Currently implemented by chain contained by hash table. <br>When the hash exists, you must iterate the loop inside of same hash key. <br>If you find the entry which is matched with the input, then you should return the entry of virtual address. 1. Cost of chain iteration. <br> 2. Cost of string comparison.<br> 3. Cost of virtual Address retrieval .<br> 3 can be heavy as it will be done only in finding a matched string. Ideally, each string should be contained in a relatively simple way on the chain. Symbol table often contains index of string table, not directly to string itself. You need to know the string table offset(or you can assign each single entry.). Probably, chain is not a good way to be stored. As ||
+|relocation by dynamic entry|||
+
 
 ## Difference between coff and reloc relocation
 

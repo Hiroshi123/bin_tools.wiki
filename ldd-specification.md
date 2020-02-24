@@ -1,6 +1,7 @@
 LDD specification
 
 ## heap allocation list
+
 |name of object|role|
 |---|---|
 |Section Container|Manage output section which may pack multiple input sections|

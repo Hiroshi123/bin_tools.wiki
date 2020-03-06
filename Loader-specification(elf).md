@@ -1,3 +1,12 @@
+1st stage is mapping library.
+
+This stage involves
+
+mapping program header which should be loaded.
+
+Retrieving dynamic vector offset, tls information, and gnu_relro on dso.
+PT_LOAD segments should be referred from loadmap which will be allocateed as external heap considering number of segments to be loaded.
+
 Dynamic Section
 
 |Name|Type|Role when loading|dso|
@@ -23,7 +32,7 @@ Dynamic Section
 |RELENT|19||
 |PLTREL|20||
 |DEBUG|21||
-|TEXTREL|22||
+|TEXTREL|22|This is actually first flags which will be checked during mapping.||
 |BIND_NOW|24||
 |INIT_ARRAY|25||
 |FINI_ARRAY|26||
@@ -34,4 +43,5 @@ Dynamic Section
 |GNU_HASH|0x6ffffef5|ghashtab|
 |VERSYM|0x6ffffff0||versym|
 
+Dynamic Vector will be referred as dynv at 
 __dls2/__dls3/decode_dyn(1829/1874)/load_library

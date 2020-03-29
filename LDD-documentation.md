@@ -14,12 +14,13 @@ Test is extremely important for developing a linker. Basically, I need to test f
 Especially, output test needs to be done very heavily as a linker will be a brother of a loader(dynamic linker) referring its source codes.
 
 1. Input  
-   Input is assumed to be produced from a compiler.
-   I assume this is for the time being targeted to gcc(mingw), but should be tested for msvc, and other compilers if possible. 
+   Input is assumed to be produced from a compiler or an assembler.
+   I assume this is for the time being targeted to nasm and gcc(mingw), but should be tested for msvc, and other compilers if possible. 
 
 2. Output  
    Output should be tested as custom or default loader on OS. Custom loader is required for intermediate validation of output since default loader tells you very little when the output was not proper and its debug is hard.
-   On linux, musl-libc is used. On windows, assembly of emotet-loader, default loader are used.
+   On linux, musl-libc is used. On windows, assembly of emotet-loader, default loader are used. 
+   Loader has so many details to be understood. The investigation towards them is separately done on here()
 
 ## Diagram of data structure
 

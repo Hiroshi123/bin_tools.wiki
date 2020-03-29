@@ -6,7 +6,14 @@ LDD is a linker which aims to link coff/elf/(mach-o) object files.
 You might ask why I must create a new linker.
 The motivation is as follows.
 1. Combining Linking and Packing.  
-2. Adding additional functionalities with it such as Anti-Debug/Sandbox.  
+   By combining linking and packing, the boarder between static and dynamic linking will be blurred.
+   Most of packers are targeted for executable format and its static linking had been done. 
+   But if a linker has not yet been processed, you are allowed to put object files before static linking on packed binary and do some works which are more or less equivalent to static linking on the code after being unpacked. 
+   This option might let linking computational cost lighter. 
+By putting object files without static linking 
+
+2. Adding additional functionalities with it such as encryption and Anti-Debug and Anti-Sandbox not only compression.  
+  
 
 ## Test
 

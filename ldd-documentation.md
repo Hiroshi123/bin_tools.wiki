@@ -1,4 +1,33 @@
-LDD specification
+## LDD Documentation
+
+Welcome to the documentation of ldd.
+
+LDD is a linker which aims to link coff/elf/(mach-o) object files.
+You might ask why I must create a new linker.
+The motivation is as follows.
+1. Combining Linking and Packing.  
+2. Adding additional functionalities with it such as Anti-Debug/Sandbox.  
+
+## Test
+
+Test is extremely important for developing a linker. Basically, I need to test from two sides which are input and output.
+Especially, output test needs to be done very heavily as a linker will be a brother of a loader(dynamic linker) referring its source codes.
+
+1. Input  
+   Input is assumed to be produced from a compiler.
+   I assume this is for the time being targeted to gcc(mingw), but should be tested for msvc, and other compilers if possible. 
+
+2. Output  
+   Output should be tested as custom or default loader on OS. Custom loader is required for intermediate validation of output since default loader tells you very little when the output was not proper and its debug is hard.
+   On linux, musl-libc is used. On windows, assembly of emotet-loader, default loader are used.
+
+## Diagram of data structure
+
+Linker development is messed up unless you set all of data structures up in a proper way in advance.
+
+The diagram which comes next is for declaration of internal structures.
+
+![](https://github.com/Hiroshi123/bin_tools/blob/master/doc/ld_diagram.svg)
 
 ## heap allocation list
 

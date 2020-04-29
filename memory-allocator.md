@@ -15,7 +15,7 @@ One Bin is capable of managing one page.
 
 The struct is below.
 
-```
+```c
 struct _Bin {
   uint32_t bin[8];
   Bin* next;

@@ -55,11 +55,12 @@ For instance, if you allocate with malloc, and step back 1byte, you will know th
 
 ```c
 uint8_t* mem01 = malloc(2);
-length = mem01 - 1; # should be 2.
+uint8_t length = *(mem01 - 1); # should be 2.
 ```
 
 Of course, you must keep it in your memory so as not to overwrite the memory which puts the length.
 As long as you exceed the provided range of malloc, it will not give you the memory.
+If you violate the rule, it will get in the way of what ``` free ``` does.
 
 If you allocate more than 1 page. It ignores semi-allocated any pages, instead allocate with mmap.
 These map will be connected of the bin's chain by its ```next``` field and its leftover might be used later on.

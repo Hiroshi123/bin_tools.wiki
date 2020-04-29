@@ -74,5 +74,28 @@ Besides, first chunk on a page should not start from beginning of page as it mus
 If you allocate empty 0x10 bytes before mapping, and make use of last byte as length of first chunk, it seems to be ok.
 Downside here is when you allocate maximum allocation on a page, e.g. 0x1000 - 1, you cannot allocate 0x10 byte as padding and length. In this case, this is almost applied as the same situation where allocation surpasses page size as every element of bins array belongs to same chunk. If you decide the rule that if returned address from ```malloc``` is page aligned, the ```free``` of the address will free every bins on the page no matter what.  
 
+Consideration about contigurency
+
+If you allocate any chunk in a page, and another page over the last leftover but less than a page, the leftover is kept untouched, and the overall next is on new page.
+
+```c
+
+uint8_t* a = malloc(0xf00);
+# returned address should start from 0x10 bytes after page alignment.
+printf("returned address : %p\n", a); 
+
+uint8_t* b = malloc(0xf00);
+# returned address should start from 0x10 bytes after page alignment.
+# note there is still some unused leftover chunks on previous page.
+printf("returned address : %p\n", b); 
+
+uint8_t* c = malloc(0x10);
+# returned address should start from either on a previously allocated page.
+# This is because required length of chunk can be allocated on leftover.
+printf("returned address : %p\n", c); 
+
+
+```
+
 If you allocate more than 1 page. It ignores semi-allocated any pages, instead allocate with mmap.
 These map will be connected of the bin's chain by its ```next``` field and its leftover might be used later on.

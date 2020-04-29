@@ -25,7 +25,9 @@ struct _Bin {
 ```
 
 Think about uint32_t as bit array which holds 32bit. 
-1Page(0x1000byte) can be represented as 32 * 8 = 256bit, that is why Bin holds array which indicates column on below.
+1Page(0x1000byte) can be represented as 32 * 8 = 256bit, that is why Bin holds an array of 32bit which holds 8 elements. 
+32bit as uint32_t indicates row.
+8 indicates column on below matrix.
 
 ```
 -----bitmap-----:8d3c0000(8d3bf000-8d3bffff)

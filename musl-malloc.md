@@ -78,6 +78,7 @@ Then, what happen when a bin is set?
 
 If it is the first chunk of the bin, then address of first bin's head is pointed on head & tail of first chunk. 
 
+```
 +-------+
 | bin[1]| 
 +-------+
@@ -88,6 +89,7 @@ If it is the first chunk of the bin, then address of first bin's head is pointed
 
 | bin[2]| 
 +-------+
+
 
  +------------------head---------------+
  | +--tail----+                        |
@@ -100,5 +102,6 @@ If it is the first chunk of the bin, then address of first bin's head is pointed
 | bin[3]|
 +-------+
 
+```
 
 musl libc allocates meta information for malloc not on 

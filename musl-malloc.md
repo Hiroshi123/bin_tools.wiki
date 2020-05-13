@@ -74,4 +74,10 @@ x is the size of chunk. If a chunk size is 1, then index will be 1 as it is less
 it means half of bins index are used up chunk of which size is less than 32byte. If it is more, it is likely to be put on 
 a and managed with different index of bins.
 
+Then, what happen when a bin is set?
+
+If it is the first chunk of the bin, then address of first bin's head is pointed on head & tail of first chunk. 
+
+
+
 musl libc allocates meta information for malloc not on 

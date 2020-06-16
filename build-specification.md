@@ -1,5 +1,5 @@
 
-## build command
+## Build command
 
 build command is intended for parsing Makefile with minimum amount of codes. 
 
@@ -21,7 +21,13 @@ target1 : deps
    * if you allocate new string on this step, member of struct rule should point newly allocated string.
    * It seems that this step can be omitted considering not all of rules are executed. However, when a given target tries to find one of rules, every target name needs to be resolved until then, which means at least all target names needs to be
 resolved before the selection.
- 
+   * primary version had less memory architecture of which the idea is to get the index of variable table not string itself, such as ${1} meaning 1 is index on a variable table. This sounds more cool but, has some limitation. 
+     For instance, if a variable is defined by two other variables, then multiple indexes must be referred, and the number is not unpredictable. Another thing is if it is abbreviation of target or deps, the expression of index will be complex and not obvious. 
+
+``` 
+
+``` 
+
 3. Construct a tree for execution.
    * A Given target or a default target will be picked up as root of the execution tree.
    * If it is dependent with another rule, then construct the tree letting it a node or a leaf on the tree.

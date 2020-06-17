@@ -33,3 +33,11 @@ resolved before the selection.
    * If it is dependent with another rule, then construct the tree letting it a node or a leaf on the tree.
    * Each leaf and node should contain if it is needed to be executed checking its modification timestamp. Without need to say, if deps needs to be resolved, the node which makes use of the result needs to be executed. 
    
+## Variables
+
+| | immediate expansion variable | recursive expansion variable | |
+|---|---|---|---|
+| |:=| = | ?= | 
+
+Immediate expansion variable will be replaced immediately at parse time. 
+Recursive expansion variable will replace an existing value defined on variable table at parse time.

@@ -35,7 +35,7 @@ Linker development is messed up unless you set all of data structures up in a pr
 
 The diagram which comes next is for declaration of internal structures.
 
-![](https://github.com/Hiroshi123/bin_tools/blob/master/docs/ld_diagram.svg)
+![](https://github.com/Hiroshi123/bin_tools/blob/master/docs/doc/ld_diagram.svg)
 
 ## heap allocation list
 

@@ -1,8 +1,8 @@
-## LDD Documentation
+## zld Documentation
 
-Welcome to the documentation of ldd.
+Welcome to the documentation of zld.
 
-LDD is a linker which aims to link coff/elf/(mach-o) object files.
+zld is a linker which aims to link coff/elf/(mach-o) object files.
 You might ask why I must create a new linker.
 The motivation is as follows.
 1. Combining Linking and Packing.  
@@ -35,7 +35,7 @@ Linker development is messed up unless you set all of data structures up in a pr
 
 The diagram which comes next is for declaration of internal structures.
 
-![](https://github.com/Hiroshi123/bin_tools/blob/master/doc/ld_diagram.svg)
+![](https://github.com/Hiroshi123/bin_tools/blob/master/docs/ld_diagram.svg)
 
 ## heap allocation list
 

@@ -14,6 +14,10 @@ By putting object files without static linking
 
 2. Adding additional functionalities with it such as encryption and Anti-Debug and Anti-Sandbox not only compression.  
   
+### Inputs to a linker
+
+Inputs to a linker is object files which are relocatable.
+Being relocatable means function or address which bridges or refers address on another object files which are supplied together or could be otherwise.
 
 ## Test
 

@@ -2,6 +2,8 @@
 
 Welcome to the documentation of zld.
 
+https://docs.google.com/presentation/d/1NUzFXcgWgpMCSca03_JXnHuRzY2XJdFujgrEFn9_YFY/edit#slide=id.p
+
 zld is a linker which aims to link coff/elf/(mach-o) object files.
 You might ask why I must create a new linker.
 The motivation is as follows.
